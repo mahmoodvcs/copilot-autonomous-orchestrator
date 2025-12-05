@@ -1,0 +1,44 @@
+{
+  // ============================================
+  // Copilot Autonomous Orchestrator - Example Configuration
+  // ============================================
+  
+  // ----------------
+  // Core Settings
+  // ----------------
+  
+  // Maximum number of autonomous improvement loops (1-10)
+  "autonomousCopilot.maxLoops": 5,
+  
+  // Temperature for Copilot API requests (0-1, lower = more focused)
+  "autonomousCopilot.temperature": 0.4,
+  
+  // Score threshold (0-100) for accepting Copilot output
+  "autonomousCopilot.evaluationThreshold": 70,
+  
+  // ----------------
+  // AI Evaluation Settings
+  // ----------------
+  
+  // Use AI-based evaluation instead of rule-based evaluation
+  "autonomousCopilot.useAIEvaluation": true,
+  
+  // OpenAI API key for AI evaluation
+  // Alternative: Set OPENAI_API_KEY environment variable
+  "autonomousCopilot.openaiApiKey": "",
+  
+  // Base URL for OpenAI-compatible API (optional)
+  // Leave empty for official OpenAI API
+  // Examples: "https://api.groq.com/openai/v1", "http://localhost:1234/v1"
+  // Alternative: Set OPENAI_BASE_URL environment variable
+  "autonomousCopilot.openaiBaseUrl": "",
+  
+  // OpenAI model to use for evaluation
+  // Options: "gpt-4o-mini" (recommended), "gpt-4o", "gpt-4-turbo", "gpt-3.5-turbo"
+  "autonomousCopilot.openaiModel": "gpt-4o-mini",
+  
+  // Custom evaluation prompt (optional)
+  // Leave empty to use default prompt
+  // See AI_EVALUATION_GUIDE.md for examples
+  "autonomousCopilot.evaluationPrompt": ""
+}

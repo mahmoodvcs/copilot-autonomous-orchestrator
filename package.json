@@ -1,0 +1,107 @@
+{
+  "name": "copilot-autonomous-orchestrator",
+  "displayName": "Copilot Autonomous Orchestrator",
+  "description": "Autonomous AI engineer using GitHub Copilot for iterative code improvements",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "activationEvents": [
+    "onCommand:autonomousCopilot.start"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "autonomousCopilot.start",
+        "title": "Start Autonomous Copilot Task"
+      },
+      {
+        "command": "autonomousCopilot.stop",
+        "title": "Stop Autonomous Copilot"
+      },
+      {
+        "command": "autonomousCopilot.applyPatch",
+        "title": "Apply Copilot Patch"
+      }
+    ],
+    "configuration": {
+      "title": "Autonomous Copilot",
+      "properties": {
+        "autonomousCopilot.maxLoops": {
+          "type": "number",
+          "default": 5,
+          "description": "Maximum number of autonomous improvement loops",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "autonomousCopilot.temperature": {
+          "type": "number",
+          "default": 0.4,
+          "description": "Temperature for Copilot API requests",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "autonomousCopilot.evaluationThreshold": {
+          "type": "number",
+          "default": 70,
+          "description": "Score threshold (0-100) for accepting Copilot output",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "autonomousCopilot.useAIEvaluation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use AI-based evaluation instead of rule-based evaluation"
+        },
+        "autonomousCopilot.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API key for AI evaluation (if not set, uses environment variable OPENAI_API_KEY)"
+        },
+        "autonomousCopilot.openaiBaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Base URL for OpenAI-compatible API (leave empty for official OpenAI API, or use custom endpoint like https://api.groq.com/openai/v1)"
+        },
+        "autonomousCopilot.openaiModel": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "OpenAI model to use for evaluation",
+          "enum": ["gpt-4o", "gpt-4o-mini", "gpt-4-turbo", "gpt-3.5-turbo"]
+        },
+        "autonomousCopilot.evaluationPrompt": {
+          "type": "string",
+          "default": "You are an expert code reviewer. Evaluate if the provided patch fully and correctly implements the given task.\n\nScoring criteria:\n- Completeness: Does it fully implement the task? (0-30 points)\n- Correctness: Is the code syntactically and logically correct? (0-40 points)\n- Best practices: Does it follow coding best practices? (0-20 points)\n- Safety: Are there any dangerous or destructive operations? (0-10 points)\n\nProvide your response in this exact format:\nScore: <number 0-100>\nReasoning: <brief explanation>\nErrors: <comma-separated list or 'none'>\nWarnings: <comma-separated list or 'none'>",
+          "description": "Custom evaluation prompt for AI evaluation",
+          "editPresentation": "multilineText"
+        }
+      }
+    }
+  }
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.x",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "eslint": "^8.54.0",
+    "typescript": "^5.3.2"
+  },
+  "dependencies": {
+    "diff-parser": "^2.0.1",
+    "openai": "^4.20.1"
+  }
+}
