@@ -189,46 +189,6 @@ export class Evaluator {
     }
 
     /**
-     * Rule-based evaluation (fallback or when AI is disabled)
-     */
-    private evaluateWithRules(response: string, task: string): EvaluationResult {
-        const result: EvaluationResult = {
-            score: 0,
-            passed: false,
-            errors: [],
-            warnings: [],
-            details: {
-                hasDiffFormat: false,
-                syntaxValid: false,
-                hasValidPaths: false,
-                noDestructiveChanges: false,
-                taskRelevance: 0
-            }
-        };
-
-        // Check 1: Valid diff format (30 points)
-        const diffFormatScore = this.checkDiffFormat(response, result);
-        result.score += diffFormatScore;
-
-        // Check 2: Syntax validation (40 points)
-        const syntaxScore = this.checkSyntax(response, result);
-        result.score += syntaxScore;
-
-        // Check 3: Task relevance (20 points)
-        const relevanceScore = this.checkTaskRelevance(response, task, result);
-        result.score += relevanceScore;
-
-        // Check 4: No critical errors (10 points)
-        const safetyScore = this.checkSafety(response, result);
-        result.score += safetyScore;
-
-        // Determine if passed
-        result.passed = result.score >= this.threshold;
-
-        return result;
-    }
-
-    /**
      * Get default evaluation prompt
      */
     private getDefaultPrompt(): string {
